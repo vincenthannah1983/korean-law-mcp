@@ -61,6 +61,7 @@ cd "$W" && node "$S/scripts/render_cards.mjs" deck.json --out out \
 - 결과: `out/card-01.png`~`card-06.png`(각 1080x1350)와 편집용 `out/cards.html`.
 - 직접 짠 HTML도 된다: `node render_cards.mjs cards.html --out out --font-dir ...`. 카드마다 `class="card"`(다른 선택자는 `--selector`)를 붙이고, 템플릿은 `assets/card-template.html`을 쓴다.
 - Pretendard 같은 다른 글꼴은 .woff2/.ttf 파일이 든 폴더를 `--font-dir`로 준다.
+- 글꼴 패키지는 수십 MB라 작업 폴더에만 설치하고 스킬 폴더에 넣지 않는다. npm을 쓸 수 없으면 `--font-dir` 없이 돌리고(종료 코드 2와 경고가 나온다), PNG를 열어 한글 자형을 확인한 뒤 결과에 그 사실을 적는다.
 - 종료 코드 2는 글자 넘침이나 한글 웹폰트 미적용이다. 출력에 어느 카드의 어느 요소인지 나온다. 글자 크기를 줄이기 전에 문장을 먼저 줄인다. 휴대폰에서 읽을 수 없는 크기로 맞추면 카드뉴스로서 쓸모가 없다.
 - 끝났다고 말하기 전에 PNG 두 장 이상(표지와 글이 가장 긴 장)을 이미지로 열어 한글이 제대로 찍혔는지, 잘린 글자가 없는지 눈으로 확인한다.
 
