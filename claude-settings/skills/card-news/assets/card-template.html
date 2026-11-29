@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>{{TITLE}}</title>
+<!-- 글꼴: 렌더러가 아래 자리에 @font-face를 넣는다. 직접 열어 볼 때는 FONT_LINK의 CDN 글꼴을 쓴다. -->
+{{FONT_LINK}}
+<style>
+{{FONT_CSS}}
+:root {
+{{THEME_VARS}}
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #888; }
+body { display: flex; flex-direction: column; align-items: center; gap: 40px; padding: 40px 0; }
+.card {
+  position: relative;
+  width: 1080px; height: 1350px; overflow: hidden;
+  padding: var(--margin);
+  background: var(--bg); color: var(--text);
+  font-family: var(--font);
+  display: flex; flex-direction: column;
+  word-break: keep-all; overflow-wrap: break-word; line-break: strict;
+}
+.kicker { font-size: var(--kicker-size); font-weight: 700; color: var(--accent); letter-spacing: 0.02em; margin-bottom: 28px; }
+.headline { font-size: var(--headline-size); font-weight: 800; line-height: 1.28; letter-spacing: -0.02em; text-wrap: balance; }
+.body { font-size: var(--body-size); font-weight: 400; line-height: 1.6; color: var(--text); margin-top: 48px; }
+.body p + p { margin-top: 0.7em; }
+.hl { color: var(--accent); font-weight: 700; }
+.page { position: absolute; right: var(--margin); bottom: calc(var(--margin) * 0.6); font-size: var(--small-size); color: var(--muted); }
+.handle { position: absolute; left: var(--margin); bottom: calc(var(--margin) * 0.6); font-size: var(--small-size); color: var(--muted); }
+
+/* 역할별 배치 */
+.card.cover { justify-content: center; background: var(--cover-bg); color: var(--cover-text); }
+.card.cover .headline { font-size: var(--cover-size); }
+.card.cover .body { color: var(--cover-text); opacity: 0.85; }
+.card.summary .body p { padding-left: 1.1em; text-indent: -1.1em; }
+.card.summary .body p::before { content: "· "; color: var(--accent); font-weight: 700; }
+.card.cta { justify-content: center; text-align: center; background: var(--accent); color: var(--accent-text); }
+.card.cta .kicker, .card.cta .body, .card.cta .page, .card.cta .handle { color: var(--accent-text); }
+</style>
+</head>
+<body>
+{{CARDS}}
+</body>
+</html>
