@@ -2,9 +2,9 @@
 
 국가법령정보 공동활용 API로 현행 법령을 검색하는 MCP 서버다. Express와 `@modelcontextprotocol/sdk`를 쓰고, 코드는 `server.js` 하나다.
 
-- 실행: `npm install` 후 `node server.js`. 기본 포트 3000, MCP 엔드포인트는 `/mcp`.
-- 환경 변수 `LAW_API_OC`(국가법령정보 API 인증값)가 필요하다. `.env`에 두고 커밋하지 않는다.
-- 자동 테스트는 아직 없다. 코드를 바꾸면 서버를 띄워 `/mcp`에 요청을 보내 직접 확인한다.
+- 실행: `npm install` 후 `npm start`(= `node server.js`). 기본 포트 3000, MCP 엔드포인트는 `/mcp`, 상태 확인은 `/health`.
+- 환경 변수 `LAW_API_OC`(국가법령정보 API 인증값)가 필요하다. `.env`에 두고 커밋하지 않는다. 나머지 설정(`MCP_AUTH_TOKEN`, `ALLOWED_HOSTS` 등)은 `.env.example` 참고.
+- 테스트: `npm test`(node:test, 외부 네트워크 없이 실행). 코드를 바꾸면 테스트를 돌리고, 서버를 띄워 `/mcp`에 요청을 보내 직접도 확인한다.
 
 ## 일하는 방식
 
